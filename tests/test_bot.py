@@ -18,6 +18,12 @@ async def test_known_commands_are_not_swallowed_as_game_input(loaded_bot):
         assert not loaded_bot.is_known_command(text), text
 
 
+async def test_private_message_lookup_slash_command_is_registered(loaded_bot):
+    command = loaded_bot.tree.get_command('slookup')
+    assert command is not None
+    assert [option.name for option in command.parameters] == ['message_id', 'channel_id']
+
+
 async def test_every_game_and_topic_has_a_command(loaded_bot):
     from speedy.cogs.games import GAMES
     from speedy.mathgen import TOPICS
@@ -35,6 +41,8 @@ async def test_help_sections_fit_discord_limits(loaded_bot):
         assert len(embed) <= 6000
         assert len(embed.fields) <= 25
         assert all(len(field.value) <= 1024 for field in embed.fields), section
+    home = build_section('home', loaded_bot)
+    assert any('/slookup' in field.value for field in home.fields)
 
 
 async def test_game_menu_and_math_menu_build(loaded_bot):

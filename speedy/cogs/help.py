@@ -41,11 +41,12 @@ def build_section(section, bot):
     if section == 'home':
         embed.title = '🚀 Speedyuwu - Help'
         embed.description = (
-            "Everything is **one short word**. No long commands, no IDs.\n"
+            "Commands are short and easy to remember.\n"
             "Pick a category from the dropdown below, or try these:"
         )
         embed.add_field(name='🎮 Games', value='`splay` - menu with buttons\n`sguess` `sttt` `swordle` `strivia` - start any game by name\nMoves are just **numbers or words** you type!', inline=False)
         embed.add_field(name='🧮 Maths', value='`smath` - pick a topic, type the answer\n`smath surds hard` • `salgebra` • `strig`', inline=False)
+        embed.add_field(name='🔍 Private message lookup', value='`/slookup <message ID> [channel ID]` - asks for the password privately; result is visible only to you. You must have access to the message.', inline=False)
         embed.add_field(name='🎉 Fun', value='`sdog` `sfox` `sfact` `swyr` `spokemon pikachu`\n`shug @friend` - send a GIF hug!', inline=False)
         embed.add_field(name='📊 Progress', value='`sprofile` - your XP card • `sboard` - leaderboard • `sstop` - end the current game', inline=False)
         embed.set_footer(text='Tip: games run one per channel - everyone in the channel can join in!')

@@ -36,7 +36,7 @@ for label, items in [('quotes', SPEEDY_QUOTES), ('greetings', MEOW_GREETS), ('jo
 print(f'✅ Loaded {len(SPEEDY_QUOTES)} quotes, {len(MEOW_GREETS)} greetings, {len(KNOCK_KNOCK_JOKES)} jokes, '
       f'{len(BIRTHDAY_MESSAGES)} birthday messages, {len(MEME_GIFS)} meme GIFs, {len(STICKER_GIFS)} sticker categories')
 
-EXTENSIONS = ('speedy.cogs.help', 'speedy.cogs.games', 'speedy.cogs.fun', 'speedy.cogs.maths')
+EXTENSIONS = ('speedy.cogs.help', 'speedy.cogs.games', 'speedy.cogs.fun', 'speedy.cogs.maths', 'speedy.cogs.lookup')
 
 
 async def send_random_text(message, pool, empty_text):
@@ -107,6 +107,7 @@ class SpeedyBot(commands.Bot):
         self.sessions = SessionManager()
         self.scores = ScoreStore()
         self.sticker_names = sorted(STICKER_GIFS)
+        self._application_commands_synced = False
 
     async def setup_hook(self):
         for extension in EXTENSIONS:
@@ -120,6 +121,10 @@ class SpeedyBot(commands.Bot):
     async def on_ready(self):
         print(f'🚀 {self.user} is now online!')
         print(f'📝 Bot ID: {self.user.id}')
+        if not self._application_commands_synced:
+            synced = await self.tree.sync()
+            self._application_commands_synced = True
+            print(f'✅ Synced {len(synced)} application commands')
         await self.change_presence(activity=discord.Game(name='shelp • splay • smath'))
 
     def is_known_command(self, content):
